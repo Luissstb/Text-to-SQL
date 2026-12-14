@@ -1,0 +1,89 @@
+digraph ER {
+    graph [rankdir=LR, splines=ortho, nodesep=0.6, ranksep=1.0, fontname="DejaVu Sans", bgcolor="white"];
+    node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+    edge [fontname="DejaVu Sans", fontsize=9, color="#475569", penwidth=1.3];
+
+    almacenes [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#1E3A8A" COLSPAN="2"><FONT COLOR="white"><B>almacenes</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK almacen_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT">nombre</TD><TD ALIGN="LEFT">VARCHAR(100)</TD></TR>
+            <TR><TD ALIGN="LEFT">ciudad</TD><TD ALIGN="LEFT">VARCHAR(80)</TD></TR>
+            <TR><TD ALIGN="LEFT">comunidad_autonoma</TD><TD ALIGN="LEFT">VARCHAR(80)</TD></TR>
+            <TR><TD ALIGN="LEFT">capacidad_maxima</TD><TD ALIGN="LEFT">INT</TD></TR>
+        </TABLE>>];
+
+    clientes [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#1E3A8A" COLSPAN="2"><FONT COLOR="white"><B>clientes</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK cliente_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT">nombre</TD><TD ALIGN="LEFT">VARCHAR(120)</TD></TR>
+            <TR><TD ALIGN="LEFT">email</TD><TD ALIGN="LEFT">VARCHAR(150)</TD></TR>
+            <TR><TD ALIGN="LEFT">ciudad</TD><TD ALIGN="LEFT">VARCHAR(80)</TD></TR>
+            <TR><TD ALIGN="LEFT">segmento</TD><TD ALIGN="LEFT">VARCHAR(30)</TD></TR>
+            <TR><TD ALIGN="LEFT">fecha_registro</TD><TD ALIGN="LEFT">DATE</TD></TR>
+        </TABLE>>];
+
+    productos [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#1E3A8A" COLSPAN="2"><FONT COLOR="white"><B>productos</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK producto_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT">sku</TD><TD ALIGN="LEFT">VARCHAR(30)</TD></TR>
+            <TR><TD ALIGN="LEFT">nombre</TD><TD ALIGN="LEFT">VARCHAR(150)</TD></TR>
+            <TR><TD ALIGN="LEFT">categoria</TD><TD ALIGN="LEFT">VARCHAR(60)</TD></TR>
+            <TR><TD ALIGN="LEFT">precio_unitario</TD><TD ALIGN="LEFT">NUMERIC(10,2)</TD></TR>
+            <TR><TD ALIGN="LEFT">coste_unitario</TD><TD ALIGN="LEFT">NUMERIC(10,2)</TD></TR>
+        </TABLE>>];
+
+    pedidos [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#0F766E" COLSPAN="2"><FONT COLOR="white"><B>pedidos</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK pedido_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT"><I>FK cliente_id</I></TD><TD ALIGN="LEFT">INT</TD></TR>
+            <TR><TD ALIGN="LEFT">fecha_pedido</TD><TD ALIGN="LEFT">TIMESTAMP</TD></TR>
+            <TR><TD ALIGN="LEFT">estado</TD><TD ALIGN="LEFT">VARCHAR(30)</TD></TR>
+            <TR><TD ALIGN="LEFT">canal_venta</TD><TD ALIGN="LEFT">VARCHAR(30)</TD></TR>
+        </TABLE>>];
+
+    detalle_pedidos [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#0F766E" COLSPAN="2"><FONT COLOR="white"><B>detalle_pedidos</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK detalle_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT"><I>FK pedido_id</I></TD><TD ALIGN="LEFT">INT</TD></TR>
+            <TR><TD ALIGN="LEFT"><I>FK producto_id</I></TD><TD ALIGN="LEFT">INT</TD></TR>
+            <TR><TD ALIGN="LEFT">cantidad</TD><TD ALIGN="LEFT">INT</TD></TR>
+            <TR><TD ALIGN="LEFT">precio_aplicado</TD><TD ALIGN="LEFT">NUMERIC(10,2)</TD></TR>
+            <TR><TD ALIGN="LEFT">descuento_pct</TD><TD ALIGN="LEFT">NUMERIC(5,2)</TD></TR>
+        </TABLE>>];
+
+    envios [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#B45309" COLSPAN="2"><FONT COLOR="white"><B>envios</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK envio_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT"><I>FK pedido_id</I></TD><TD ALIGN="LEFT">INT (UNIQUE)</TD></TR>
+            <TR><TD ALIGN="LEFT"><I>FK almacen_origen_id</I></TD><TD ALIGN="LEFT">INT</TD></TR>
+            <TR><TD ALIGN="LEFT">transportista</TD><TD ALIGN="LEFT">VARCHAR(50)</TD></TR>
+            <TR><TD ALIGN="LEFT">fecha_entrega_estimada</TD><TD ALIGN="LEFT">DATE</TD></TR>
+            <TR><TD ALIGN="LEFT">fecha_entrega_real</TD><TD ALIGN="LEFT">DATE</TD></TR>
+            <TR><TD ALIGN="LEFT">estado_envio</TD><TD ALIGN="LEFT">VARCHAR(30)</TD></TR>
+            <TR><TD ALIGN="LEFT">coste_envio</TD><TD ALIGN="LEFT">NUMERIC(8,2)</TD></TR>
+        </TABLE>>];
+
+    devoluciones [label=<
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+            <TR><TD BGCOLOR="#991B1B" COLSPAN="2"><FONT COLOR="white"><B>devoluciones</B></FONT></TD></TR>
+            <TR><TD ALIGN="LEFT"><B>PK devolucion_id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+            <TR><TD ALIGN="LEFT"><I>FK detalle_id</I></TD><TD ALIGN="LEFT">INT (UNIQUE)</TD></TR>
+            <TR><TD ALIGN="LEFT">fecha_devolucion</TD><TD ALIGN="LEFT">DATE</TD></TR>
+            <TR><TD ALIGN="LEFT">motivo</TD><TD ALIGN="LEFT">VARCHAR(100)</TD></TR>
+            <TR><TD ALIGN="LEFT">estado_reembolso</TD><TD ALIGN="LEFT">VARCHAR(30)</TD></TR>
+            <TR><TD ALIGN="LEFT">importe_reembolsado</TD><TD ALIGN="LEFT">NUMERIC(10,2)</TD></TR>
+        </TABLE>>];
+
+    clientes -> pedidos [xlabel="1:N"];
+    pedidos -> detalle_pedidos [xlabel="1:N"];
+    productos -> detalle_pedidos [xlabel="1:N"];
+    pedidos -> envios [xlabel="1:1"];
+    almacenes -> envios [xlabel="1:N"];
+    detalle_pedidos -> devoluciones [xlabel="1:1"];
+}
