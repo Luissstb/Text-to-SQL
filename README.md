@@ -18,7 +18,7 @@ Motor de consultas analíticas en lenguaje natural sobre un almacén de datos de
 
 ## Modelo Entidad-Relación
 
-![Modelo Entidad-Relación]([db/diagrama_er.png](https://github.com/Luissstb/Text-to-SQL/blob/main/text%20to%20sql/db/diagrama_er.png))
+![Modelo Entidad-Relación](https://github.com/Luissstb/Text-to-SQL/blob/main/text%20to%20sql/db/diagrama_er.png)
 
 ## Puesta en Marcha
 
