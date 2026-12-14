@@ -28,15 +28,15 @@ Motor de consultas analíticas en lenguaje natural sobre un almacén de datos de
 
 2. Configura el proveedor del modelo de lenguaje en `.env` según el entorno deseado:
 
-   - **Opción A — Ejecución 100 % Local con Ollama (privacidad total, sin envío de esquemas a terceros):**
+   - **Opción A — Ejecución 100 % Local con Ollama:**
      Instala Ollama en el equipo anfitrión, descarga el modelo (`ollama pull qwen2.5-coder:7b`) y deja los valores por defecto en `.env`:
 
          LLM_BASE_URL=http://host.docker.internal:11434/v1
          LLM_API_KEY=ollama
          LLM_MODEL=qwen2.5-coder:7b
 
-   - **Opción B — Ejecución en la Nube (sin requisitos de GPU local):**
-     Sustituye las variables en `.env` por las credenciales de cualquier proveedor compatible con la API de OpenAI (por ejemplo, Groq, OpenAI o Google Gemini):
+   - **Opción B — Ejecución en la Nube:**
+     Sustituye las variables en `.env` por las credenciales de cualquier proveedor compatible con la API de OpenAI:
 
          # Ejemplo con Groq
          LLM_BASE_URL=https://api.groq.com/openai/v1
